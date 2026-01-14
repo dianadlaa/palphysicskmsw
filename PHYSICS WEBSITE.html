@@ -1,0 +1,146 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Gas Law Thinking Engine</title>
+  <style>
+    /* ===== CSS Styling ===== */
+    body {
+      font-family: Arial, sans-serif;
+      background: #f4f4f4;
+      padding: 20px;
+    }
+
+    h1 {
+      color: #d35400;
+      text-align: center;
+    }
+
+    section {
+      background: white;
+      padding: 15px;
+      margin-bottom: 15px;
+      border-radius: 8px;
+      box-shadow: 0 0 10px rgba(0,0,0,0.1);
+    }
+
+    label {
+      display: block;
+      margin: 8px 0;
+    }
+
+    input, select, textarea {
+      margin-top: 5px;
+      padding: 5px;
+      width: 100%;
+      box-sizing: border-box;
+    }
+
+    textarea {
+      height: 70px;
+    }
+
+    button {
+      padding: 10px 20px;
+      background: #27ae60;
+      color: white;
+      border: none;
+      cursor: pointer;
+      margin-top: 10px;
+    }
+
+    button:hover {
+      background: #219150;
+    }
+
+    #result {
+      margin-top: 10px;
+      font-weight: bold;
+      color: #2c3e50;
+    }
+  </style>
+</head>
+<body>
+
+<h1>🔥 GAS LAW THINKING ENGINE (E⁵ + CTB)</h1>
+
+<section>
+  <h2>1. EXTRACT</h2>
+  <label>Pressure (P): <input type="number" id="P"></label>
+  <label>Volume (V): <input type="number" id="V"></label>
+  <label>Temperature (T): <input type="number" id="T"></label>
+</section>
+
+<section>
+  <h2>2. EXAMINE</h2>
+  <label>Process:
+    <select id="process">
+      <option value="">Select</option>
+      <option value="isobaric">Isobaric (P constant)</option>
+      <option value="isothermal">Isothermal (T constant)</option>
+      <option value="isochoric">Isochoric (V constant)</option>
+    </select>
+  </label>
+</section>
+
+<section>
+  <h2>3. EXCLUDE (CTB Method)</h2>
+  <p>Select formulas to REJECT:</p>
+  <label><input type="checkbox" value="PV = constant"> Boyle's Law</label>
+  <label><input type="checkbox" value="V/T = constant"> Charles' Law</label>
+  <label><input type="checkbox" value="P/T = constant"> Gay-Lussac's Law</label>
+  <textarea id="excludeReason" placeholder="Explain WHY these formulas are rejected (physical reason)"></textarea>
+</section>
+
+<section>
+  <h2>4. EXECUTE</h2>
+  <button onclick="solve()">Run Physics Engine</button>
+  <p id="result"></p>
+</section>
+
+<section>
+  <h2>5. EXPLAIN (Peer Defense)</h2>
+  <textarea placeholder="Defend your formula choice here"></textarea>
+</section>
+
+<script>
+  // ===== JavaScript Logic =====
+  function solve() {
+    const process = document.getElementById("process").value;
+    const rejected = document.querySelectorAll('input[type="checkbox"]:checked');
+    const reason = document.getElementById("excludeReason").value;
+
+    if (!process) {
+      alert("Select a thermodynamic process!");
+      return;
+    }
+
+    if (rejected.length < 2) {
+      alert("E-5 Rule: Reject at least TWO formulas!");
+      return;
+    }
+
+    if (reason.trim() === "") {
+      alert("You must justify the rejected formulas physically.");
+      return;
+    }
+
+    let lawUsed = "";
+
+    if (process === "isobaric") {
+      lawUsed = "Charles' Law (V ∝ T)";
+    } else if (process === "isothermal") {
+      lawUsed = "Boyle's Law (P ∝ 1/V)";
+    } else if (process === "isochoric") {
+      lawUsed = "Gay-Lussac's Law (P ∝ T)";
+    }
+
+    document.getElementById("result").innerHTML =
+      "✅ Valid Physics Path Detected<br>" +
+      "📌 Selected Law: <b>" + lawUsed + "</b><br>" +
+      "📊 CTB Graph behavior matches the process.";
+  }
+</script>
+
+</body>
+</html>
